@@ -1,0 +1,1 @@
+window.CartDrawer = { open, load };

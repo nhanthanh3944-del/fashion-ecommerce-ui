@@ -1,0 +1,2 @@
+<div id="cart-overlay" class="cart-overlay hidden"></div>
+<aside id="cart-drawer" class="cart-drawer hidden"><!-- content loaded via AJAX --></aside>

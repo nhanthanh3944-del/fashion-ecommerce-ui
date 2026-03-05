@@ -1,0 +1,32 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<footer class="footer">
+  <div class="container grid-4">
+    <div>
+      <h4>FASHOP</h4>
+      <p>Thời trang tối giản – mặc là đẹp.</p>
+    </div>
+    <div>
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="#">Câu hỏi thường gặp</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+        <li><a href="#">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Theo dõi chúng tôi</h4>
+      <p>Facebook • Instagram • TikTok</p>
+    </div>
+    <div>
+      <h4>Nhận bản tin</h4>
+      <form class="newsletter">
+        <input type="email" placeholder="Nhập email của bạn">
+        <button>Đăng ký</button>
+      </form>
+    </div>
+  </div>
+  <div class="copy">© <script>document.write(new Date().getFullYear())</script> FASHOP. All rights reserved.</div>
+  <script>window.APP_CTX='${pageContext.request.contextPath}';</script>
+<script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
+  
+</footer>

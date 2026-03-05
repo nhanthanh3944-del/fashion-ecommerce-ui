@@ -1,0 +1,48 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/styles.css">
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a class="logo" href="${pageContext.request.contextPath}/home">FA<span>SHOP</span></a>
+    <nav class="menu">
+  <a href="${pageContext.request.contextPath}/home?cat=all"
+     class="${empty param.cat || param.cat == 'all' ? 'active' : ''}">Tất cả</a>
+
+  <a href="${pageContext.request.contextPath}/home?cat=men"
+     class="${param.cat == 'men' ? 'active' : ''}">Nam</a>
+
+  <a href="${pageContext.request.contextPath}/home?cat=women"
+     class="${param.cat == 'women' ? 'active' : ''}">Nữ</a>
+
+  <a href="${pageContext.request.contextPath}/home?cat=sale"
+     class="${param.cat == 'sale' ? 'active' : ''}">Sale</a>
+</nav>
+    <div class="actions">
+      <form class="search" action="${pageContext.request.contextPath}/home">
+        <input type="text" name="q" placeholder="Tìm sản phẩm, thương hiệu…" value="${param.q}">
+        <button type="submit" aria-label="Tìm kiếm">🔍</button>
+      </form>
+      <a class="icon" href="#" title="Yêu thích">❤</a>
+      <a class="icon cart" href="${pageContext.request.contextPath}/cart" title="Giỏ hàng">🛒
+			<c:if test="${not empty sessionScope.CART}">
+			<span class="badge-count">${sessionScope.CART.size()}</span>
+			</c:if>
+	</a>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+<c:choose>
+  <c:when test="${not empty sessionScope.user}">
+    <div class="userbox" id="userbox">
+      <span class="avatar">${fn:substring(sessionScope.user.name,0,1)}</span>
+      <div class="dropdown">
+        <div class="name">${sessionScope.user.name}</div>
+        <div class="email">${sessionScope.user.email}</div>
+        <a class="btn danger" href="${pageContext.request.contextPath}/logout">Đăng xuất</a>
+      </div>
+    </div>
+  </c:when>
+  <c:otherwise>
+    <a class="btn login" href="${pageContext.request.contextPath}/auth">Đăng nhập</a>
+  </c:otherwise>
+</c:choose>
+    </div>
+  </div>
+</header>

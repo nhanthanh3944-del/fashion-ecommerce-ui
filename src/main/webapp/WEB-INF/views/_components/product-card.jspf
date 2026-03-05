@@ -1,0 +1,49 @@
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt"  prefix="fmt" %>
+
+<div class="card">
+  <div class="thumb">
+    <img src="${pageContext.request.contextPath}${p.imageUrl}" alt="${p.name}">
+    <c:if test="${p.newArrival}">
+      <span class="badge">NEW</span>
+    </c:if>
+  </div>
+
+  <div class="info">
+    <div class="brand">${p.brand}</div>
+    <div class="name">${p.name}</div>
+
+    <div class="price">
+      <span class="current">
+        <fmt:formatNumber value="${p.price}" type="currency" currencySymbol="₫"/>
+      </span>
+      <c:if test="${p.oldPrice > 0}">
+        <span class="old">
+          <fmt:formatNumber value="${p.oldPrice}" type="currency" currencySymbol="₫"/>
+        </span>
+      </c:if>
+    </div>
+  </div>
+
+ <div class="actions">
+  <c:choose>
+    <!-- ĐÃ đăng nhập: form + nút sáng -->
+    <c:when test="${not empty sessionScope.user}">
+      <form class="add-to-cart" method="post" action="${pageContext.request.contextPath}/cart/add">
+        <input type="hidden" name="id"  value="${p.id}">
+        <input type="hidden" name="qty" value="1">
+        <button type="submit" class="btn primary add">Thêm vào giỏ</button>
+      </form>
+    </c:when>
+
+    <!-- CHƯA đăng nhập: hiển thị nút “đăng nhập để mua” màu xám -->
+    <c:otherwise>
+      <a class="btn add disabled"
+         href="${pageContext.request.contextPath}/auth?tab=login&next=${pageContext.request.contextPath}/home">
+        Đăng nhập để mua
+      </a>
+    </c:otherwise>
+  </c:choose>
+</div>
+
+</div>
